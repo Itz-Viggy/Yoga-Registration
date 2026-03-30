@@ -4,6 +4,7 @@ import { google } from "googleapis";
 export async function POST(req: NextRequest) {
   try {
     const { firstname, lastname, state, code, phone } = await req.json();
+    const registrationDate = new Date().toISOString().split("T")[0];
     const processedKey = process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, "\n") || "";
     console.log("Private key length:", processedKey.length);
    
@@ -24,10 +25,10 @@ export async function POST(req: NextRequest) {
     
     await sheets.spreadsheets.values.append({
       spreadsheetId,
-      range: "KK Registration!A2:C", 
+      range: "KK Registration!A2:E",
       valueInputOption: "USER_ENTERED",
       requestBody: {
-        values: [[firstname, lastname, state, `'${code} ${phone}`]],
+        values: [[registrationDate, firstname, lastname, state, `'${code} ${phone}`]],
       },
     });
 
