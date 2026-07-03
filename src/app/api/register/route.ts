@@ -4,7 +4,12 @@ import { google } from "googleapis";
 export async function POST(req: NextRequest) {
   try {
     const { firstname, lastname, state, code, phone } = await req.json();
-    const registrationDate = new Date().toISOString().split("T")[0];
+    const registrationDate = new Date().toLocaleDateString("en-US", {
+      timeZone: "America/New_York",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    });
     const processedKey = process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, "\n") || "";
     console.log("Private key length:", processedKey.length);
    
