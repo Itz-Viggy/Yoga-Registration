@@ -116,6 +116,14 @@ export default function HomePage() {
                 New Joiners Handbook
               </button>
 
+              <button
+                onClick={() => router.push("/pe/handbook")}
+                className="w-full py-3 px-4 text-black font-bold rounded-full hover:opacity-90 transition-colors text-lg md:text-xl"
+                style={{ backgroundColor: "#c49d8b" }}
+              >
+                SKY Exercise Handbook
+              </button>
+
             </div>
           </section>
         </div>
