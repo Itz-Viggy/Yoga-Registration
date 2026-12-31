@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import SheetPage from "./SheetPage";
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { practices } from "./practices";
@@ -76,10 +76,11 @@ export default function PracticeTabs() {
             tabIndex={index === active ? 0 : -1}
             onClick={() => select(index)}
             onKeyDown={navigate}
-            className={`${buttonClass} max-lg:w-auto max-lg:shrink-0 max-lg:whitespace-nowrap aria-selected:underline`}
+            className={`${buttonClass} flex items-start gap-2 text-left max-lg:w-auto max-lg:shrink-0 max-lg:max-w-full aria-selected:underline`}
             style={{ backgroundColor: index === active ? "#b28d7b" : "#c49d8b" }}
           >
-            {index + 1}. {title}
+            <span className="tabular-nums">{index + 1}.</span>
+            <span>{title}</span>
           </button>
         ))}
       </div>
@@ -92,24 +93,37 @@ export default function PracticeTabs() {
           aria-labelledby={`tab-${id}`}
           tabIndex={0}
           hidden={active !== index}
-          className="w-full lg:flex-1 lg:max-w-3xl space-y-4 rounded-xl border p-4 md:p-6 text-base md:text-lg"
+          className="w-full min-w-0 lg:flex-1 lg:max-w-3xl space-y-4 rounded-xl border p-4 md:p-6 text-base md:text-lg"
           style={{ backgroundColor: "#f4ebe8", borderColor: "#a57d6b" }}
         >
           <h2 className="text-2xl md:text-4xl font-bold">{title}</h2>
           {sheets.length ? (
             <section className="space-y-3">
-              <h3 className="text-xl md:text-2xl font-bold">{sheets.length > 1 ? "Cheat sheets" : "Cheat sheet"}</h3>
               {sheets.map(({ file, label, pages }) => (
-                <a
-                  key={file}
-                  href={`/handbook/${file}.pdf`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`flex items-center gap-3 ${linkClass}`}
-                >
-                  <Image src={`/handbook/${file}.png`} alt="" width={112} height={63} unoptimized />
-                  <span>{label} (PDF, {pages} {pages === 1 ? "page" : "pages"})</span>
-                </a>
+                <div key={file} className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="text-xl md:text-2xl font-bold">
+                      {sheets.length > 1 ? label : "Cheat sheet"}
+                    </h3>
+                    <a
+                      href={`/handbook/${file}.pdf`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkClass}
+                      aria-label={`Open original ${label}`}
+                    >
+                      Open original
+                    </a>
+                  </div>
+                  <p className="text-sm print:hidden">Select a page to zoom in.</p>
+                  {active === index && Array.from({ length: pages }, (_, i) => (
+                    <SheetPage
+                      key={i}
+                      src={`/handbook/${file}${i ? "-" + (i + 1) : ""}.png`}
+                      alt={`${label} cheat sheet, page ${i + 1}`}
+                    />
+                  ))}
+                </div>
               ))}
             </section>
           ) : (
